@@ -6,7 +6,7 @@
 /*   By: arendo <arendo@student.42tokyo.jp>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/21 12:27:14 by arendo            #+#    #+#             */
-/*   Updated: 2026/10/21 14:05:14 by arendo           ###   ########.fr       */
+/*   Updated: 2026/10/26 13:23:26 by arendo           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,13 +39,13 @@ static char	*extract_line(char **stash, size_t line_len)
 	return (line);
 }
 
-static char	*create_stash(char *stash, char *buf, size_t stash_len, size_t buf_len)
+static char	*create_stash(char *stash, char *buf, size_t s_len, size_t b_len)
 {
 	char	*new_stash;
 	size_t	i;
 	size_t	j;
 
-	new_stash = malloc(sizeof(char) * (stash_len + buf_len + 1));
+	new_stash = malloc(sizeof(char) * (s_len + b_len + 1));
 	if (!new_stash)
 		return (NULL);
 	i = 0;
@@ -63,7 +63,6 @@ static char	*create_stash(char *stash, char *buf, size_t stash_len, size_t buf_l
 	new_stash[i + j] = '\0';
 	return (new_stash);
 }
-
 
 static char	*append_to_stash(char *stash, char *buf)
 {
@@ -96,26 +95,26 @@ static char	*read_to_stash(int fd, char *buf, char *stash)
 			return (NULL);
 		}
 		if (!bytes_read)
-			break;
+			break ;
 		stash = append_to_stash(stash, buf);
 		if (!stash)
 			return (NULL);
 		if (has_newline(stash) != -1)
-			break;
+			break ;
 	}
 	return (stash);
 }
 
-char *get_next_line(int fd)
+char	*get_next_line(int fd)
 {
 	char		*buf;
-	static char *stash;
+	static char	*stash;
 	char		*line;
 
 	if (BUFFER_SIZE <= 0)
 		return (NULL);
 	buf = malloc(sizeof(char) * (BUFFER_SIZE + 1));
-	if  (!buf)
+	if (!buf)
 	{
 		free(stash);
 		stash = NULL;
